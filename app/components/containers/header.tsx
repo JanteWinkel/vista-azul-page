@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -10,18 +10,41 @@ import { menuItems } from '@/lib/nav'
 
 export default function Header() {
     const pathname = usePathname()
+    const esInicio = pathname === '/'
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [haBajado, setHaBajado] = useState(false)
 
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen)
-    }
+    // En la portada la barra empieza transparente sobre el hero y pasa a vidrio al bajar.
+    useEffect(() => {
+        if (!esInicio) return
+        const alDesplazar = () => setHaBajado(window.scrollY > 60)
+        alDesplazar()
+        window.addEventListener('scroll', alDesplazar, { passive: true })
+        return () => window.removeEventListener('scroll', alDesplazar)
+    }, [esInicio])
+
+    // Cierra el menú móvil al cambiar de página.
+    useEffect(() => {
+        setIsMenuOpen(false)
+    }, [pathname])
+
+    const transparente = esInicio && !haBajado && !isMenuOpen
+    const toggleMenu = () => setIsMenuOpen((abierto) => !abierto)
 
     return (
-        <header className='fixed top-0 w-full z-50 h-20 bg-white/90 dark:bg-va-noche/90 backdrop-blur-md border-b border-va-linea dark:border-white/10'>
+        <header
+            className={`fixed top-0 w-full z-50 h-20 border-b transition-colors duration-300 ${transparente
+                ? 'bg-transparent border-transparent text-white'
+                : 'bg-va-arena/80 dark:bg-va-noche/80 backdrop-blur-md border-va-linea dark:border-white/10 text-va-tinta dark:text-white'
+                }`}
+        >
             <div className='max-w-5xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex justify-between items-center'>
 
                 {/* Logo */}
-                <Link href="/" className="flex-shrink-0 rounded-xl dark:bg-white dark:px-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul">
+                <Link
+                    href="/"
+                    className={`flex-shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${transparente ? 'bg-white/90 px-1.5' : 'dark:bg-white dark:px-1.5'}`}
+                >
                     <Image
                         src={'/logo vista azul original.png'}
                         alt='Terrazas de Vista Azul'
@@ -36,15 +59,17 @@ export default function Header() {
                 <nav className="hidden md:flex items-center gap-1">
                     {menuItems.map((item) => {
                         const isActive = pathname === item.href
+                        const estilo = transparente
+                            ? (isActive ? 'bg-white text-va-tinta' : 'text-white/90 hover:bg-white/15')
+                            : (isActive
+                                ? 'bg-va-azul text-white dark:bg-sky-300 dark:text-va-noche'
+                                : 'text-va-tinta/80 dark:text-slate-300 hover:bg-va-bruma dark:hover:bg-white/10')
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive ? 'page' : undefined}
-                                className={`px-4 py-2 rounded-full text-[0.95rem] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${isActive
-                                    ? 'bg-va-azul text-white dark:bg-sky-300 dark:text-va-noche'
-                                    : 'text-slate-700 dark:text-slate-300 hover:bg-va-bruma dark:hover:bg-white/10'
-                                    }`}
+                                className={`px-4 py-2 rounded-full text-[0.95rem] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${estilo}`}
                             >
                                 {item.label}
                             </Link>
@@ -57,7 +82,7 @@ export default function Header() {
                     <ModeToggle />
                     <button
                         type="button"
-                        className='md:hidden grid place-items-center w-10 h-10 rounded-full hover:bg-va-bruma dark:hover:bg-white/10 transition-colors'
+                        className={`md:hidden grid place-items-center w-10 h-10 rounded-full transition-colors ${transparente ? 'hover:bg-white/15' : 'hover:bg-va-bruma dark:hover:bg-white/10'}`}
                         onClick={toggleMenu}
                         aria-expanded={isMenuOpen}
                         aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -67,10 +92,11 @@ export default function Header() {
                 </div>
             </div>
 
-            {/* Menú Móvil */}
+            {/* Menú Móvil a pantalla completa. Usa absolute y no fixed: el backdrop-blur de la barra
+                convierte al header en el contenedor de los elementos fixed. */}
             {isMenuOpen && (
-                <div className="absolute top-full left-0 right-0 bg-white dark:bg-va-noche border-b border-va-linea dark:border-white/10 shadow-[0_20px_40px_-24px_rgba(15,52,80,0.5)] p-4 md:hidden">
-                    <nav className="flex flex-col gap-1">
+                <div className="absolute top-full inset-x-0 h-[calc(100svh-5rem)] overflow-y-auto bg-va-arena dark:bg-va-noche md:hidden">
+                    <nav className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col">
                         {menuItems.map((item) => {
                             const isActive = pathname === item.href
                             return (
@@ -79,9 +105,9 @@ export default function Header() {
                                     href={item.href}
                                     onClick={toggleMenu}
                                     aria-current={isActive ? 'page' : undefined}
-                                    className={`block px-4 py-3 rounded-2xl font-display text-xl font-bold transition-colors ${isActive
-                                        ? 'bg-va-azul text-white dark:bg-sky-300 dark:text-va-noche'
-                                        : 'text-slate-800 dark:text-slate-200 hover:bg-va-bruma dark:hover:bg-white/10'
+                                    className={`py-4 border-b border-va-linea dark:border-white/10 font-display font-semibold text-4xl tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${isActive
+                                        ? 'text-va-azul dark:text-sky-300'
+                                        : 'text-va-tinta dark:text-white hover:text-va-azul dark:hover:text-sky-300'
                                         }`}
                                 >
                                     {item.label}
