@@ -29,6 +29,8 @@ export default function Header() {
     }, [pathname])
 
     const transparente = esInicio && !haBajado && !isMenuOpen
+    // Sobre la foto del hero el contorno azul no se ve: en ese estado el foco de teclado es blanco.
+    const colorFoco = transparente ? 'focus-visible:outline-white' : 'focus-visible:outline-va-azul'
     const toggleMenu = () => setIsMenuOpen((abierto) => !abierto)
 
     return (
@@ -43,7 +45,7 @@ export default function Header() {
                 {/* Logo */}
                 <Link
                     href="/"
-                    className={`flex-shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${transparente ? 'bg-white/90 px-1.5' : 'dark:bg-white dark:px-1.5'}`}
+                    className={`flex-shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 ${colorFoco} ${transparente ? 'bg-white/90 px-1.5' : 'dark:bg-white dark:px-1.5'}`}
                 >
                     <Image
                         src={'/logo vista azul original.png'}
@@ -69,7 +71,7 @@ export default function Header() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive ? 'page' : undefined}
-                                className={`px-4 py-2 rounded-full text-[0.95rem] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-azul ${estilo}`}
+                                className={`px-4 py-2 rounded-full text-[0.95rem] font-bold transition-colors focus-visible:outline focus-visible:outline-2 ${colorFoco} ${estilo}`}
                             >
                                 {item.label}
                             </Link>
@@ -82,7 +84,7 @@ export default function Header() {
                     <ModeToggle />
                     <button
                         type="button"
-                        className={`md:hidden grid place-items-center w-10 h-10 rounded-full transition-colors ${transparente ? 'hover:bg-white/15' : 'hover:bg-va-bruma dark:hover:bg-white/10'}`}
+                        className={`md:hidden grid place-items-center w-10 h-10 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 ${colorFoco} ${transparente ? 'hover:bg-white/15' : 'hover:bg-va-bruma dark:hover:bg-white/10'}`}
                         onClick={toggleMenu}
                         aria-expanded={isMenuOpen}
                         aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
