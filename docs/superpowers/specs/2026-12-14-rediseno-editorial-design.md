@@ -52,6 +52,7 @@ Se retocan los valores de los tokens `va-*` existentes en `tailwind.config.ts` y
 | `va-sol` | Recordatorios | `#EE6A12` | `#EE6A12` |
 | `va-senal` | Sanciones | `#B42318` | `#B42318` |
 | `va-linea` | Líneas finas | `#E6E0D4` (antes `#D5E1EA`) | `white/10` |
+| `va-bruma` | Paneles existentes | `#F2EEE6` (antes `#F3F7FA`; mismo valor que `va-arena-2`, para que los paneles actuales tomen el tono cálido) | — (usa `va-marea` o `white/5`) |
 | `va-noche` | Fondo oscuro | `#0A1C28` | — |
 | `va-marea` | Superficie oscura | `#102A3B` | — |
 
@@ -68,9 +69,9 @@ Reglas:
 
 ### Ritmo y movimiento
 
-- Más espacio vertical entre secciones; ancho máximo `max-w-6xl` en la portada.
+- Más espacio vertical entre secciones. Ancho máximo `max-w-5xl` en todo el sitio (es un portal de lectura; un ancho mayor alarga demasiado las líneas); el hero va a sangre completa.
 - Paneles con `rounded-[28px]`; divisores con líneas finas `va-linea`.
-- Componente `Reveal`: al entrar en pantalla, el bloque sube 12 px y aparece en 500 ms, una sola vez. Usa `IntersectionObserver`, sin dependencias nuevas, y no anima si el sistema tiene `prefers-reduced-motion`.
+- Componente `Reveal` (en `components/reveal.tsx`): al entrar en pantalla, el bloque sube 12 px y aparece en 500 ms, una sola vez. Usa `IntersectionObserver`, sin dependencias nuevas, y no anima si el sistema tiene `prefers-reduced-motion`.
 - Hover: zoom de 1.04 en fotos, elevación de 1 px en botones. Sin animaciones de pulso.
 
 ## Navegación
@@ -109,7 +110,7 @@ Los avisos comentados (`DiaTrabajador`, `AnuncioCenso`, `PagosSinIdentificar`, e
 
 ### 2. Avisos vigentes
 
-Los tres avisos actuales, en el orden actual, con el estilo nuevo. Se conservan los patrones de aviso: regla izquierda gruesa (`va-senal` para sanciones, `va-sol` para recordatorios) y paneles sólidos `va-girasol` o `va-abismo` para llamadas de atención.
+Los tres avisos actuales, en el orden actual, con el estilo nuevo, dentro de un contenedor `id="avisos"` (destino del botón del hero). El título del aviso del pozo pasa de `<h1>` a `<h2>`, porque el `<h1>` de la página es ahora el del hero; el texto no cambia. Se conservan los patrones de aviso: regla izquierda gruesa (`va-senal` para sanciones, `va-sol` para recordatorios) y paneles sólidos `va-girasol` o `va-abismo` para llamadas de atención.
 
 ### 3. El conjunto (bento)
 
@@ -121,20 +122,20 @@ Mismo contenido de `direccion.tsx` (datos administrativos, dirección completa y
 
 ### 5. Accesos al portal
 
-Las 6 secciones del menú (todas menos Inicio) como entradas editoriales: nombre en Fraunces y una flecha, con divisores finos. Sin descripciones inventadas.
+Título "Portal de propietarios" (mismo texto que el botón del hero) y debajo las 6 secciones del menú (todas menos Inicio) como entradas editoriales: nombre en Fraunces y una flecha, con divisores finos. Sin descripciones ni números inventados.
 
 ## Piezas compartidas
 
 `components/va-ui.tsx`:
 - `PageHero`, `SectionHeader`, `PageIntro`: Fraunces semibold, colores tinta/piedra.
 - `btnPrimary`, `btnOutline`, `carouselArrow`, `sectionWrap`: paleta nueva.
-- Nuevo `Reveal` (componente cliente).
+- `Reveal` va en su propio archivo, `components/reveal.tsx`, con `'use client'`. No se agrega a `va-ui.tsx` porque ese archivo exporta cadenas de clases que importan componentes de servidor, y marcarlo como cliente las rompería.
 
 Estos cambios alcanzan a las 6 secciones sin tocar sus archivos ni sus datos.
 
 ## Verificación
 
-1. **Texto antes/después:** antes de empezar, con el servidor de desarrollo, se guarda el texto visible (`document.body.innerText`) de las 7 páginas. Al terminar se compara. La única diferencia permitida es el texto del hero (y la etiqueta del botón "Cómo llegar").
+1. **Texto antes/después:** antes de empezar, con el servidor de desarrollo, se guarda el texto visible (`document.body.innerText`) de las 7 páginas. Al terminar se compara. Las únicas diferencias permitidas son el texto del hero, el título "Portal de propietarios", los nombres de las 6 secciones en los accesos y la etiqueta del botón "Cómo llegar".
 2. `npm run build` y `npm run lint` sin errores nuevos.
 3. Capturas con Playwright de `/`, `/finanzas` y `/normativas` a 390 px y 1280 px, en claro y oscuro.
 4. Comprobar la barra transparente/vidrio al bajar en la portada y el menú móvil.
