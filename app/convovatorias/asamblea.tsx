@@ -28,7 +28,7 @@ const InfoBloqueoControl = () => {
                                 <AlertTriangle className="w-4 h-4" />
                                 Aviso importante
                             </p>
-                            <h2 className="mt-2 font-display font-extrabold tracking-tight leading-[0.95] text-4xl md:text-6xl text-slate-900 dark:text-white [font-stretch:88%]">
+                            <h2 className="mt-2 font-display font-semibold tracking-tight leading-[1] text-4xl md:text-6xl text-va-tinta dark:text-white">
                                 Control de acceso
                             </h2>
                             <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
@@ -43,7 +43,7 @@ const InfoBloqueoControl = () => {
                         {/* Hoja de calendario */}
                         <div className="self-start flex-shrink-0 w-32 md:w-40 rounded-2xl overflow-hidden border border-va-linea dark:border-white/15 text-center shadow-[0_12px_30px_-18px_rgba(180,35,24,0.6)]">
                             <p className="bg-va-senal text-white text-sm font-bold py-1.5">Septiembre</p>
-                            <p className="font-display font-extrabold text-6xl md:text-7xl leading-none py-3 text-slate-900 dark:text-white bg-white dark:bg-va-noche">1</p>
+                            <p className="font-display font-semibold text-6xl md:text-7xl leading-none py-3 text-va-tinta dark:text-white bg-white dark:bg-va-noche">1</p>
                             <p className="text-xs text-slate-500 dark:text-slate-400 pb-2 bg-white dark:bg-va-noche">Reactivación de la medida</p>
                         </div>
                     </div>
@@ -51,13 +51,13 @@ const InfoBloqueoControl = () => {
                     {/* Contexto */}
                     <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-10 border-t border-va-linea dark:border-white/10 pt-6">
                         <div>
-                            <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">Decisión en asamblea</h3>
+                            <h3 className="font-display font-bold text-lg text-va-tinta dark:text-white">Decisión en asamblea</h3>
                             <p className="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Esta disposición fue aprobada en la <strong className="text-slate-900 dark:text-white">Asamblea Ordinaria de Propietarios del 4 de febrero de 2022</strong>.
+                                Esta disposición fue aprobada en la <strong className="text-va-tinta dark:text-white">Asamblea Ordinaria de Propietarios del 4 de febrero de 2022</strong>.
                             </p>
                         </div>
                         <div>
-                            <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">Propósito de la medida</h3>
+                            <h3 className="font-display font-bold text-lg text-va-tinta dark:text-white">Propósito de la medida</h3>
                             <p className="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">
                                 Garantizar la cobranza oportuna y mantener la operatividad de los servicios del condominio.
                             </p>
@@ -71,7 +71,7 @@ const InfoBloqueoControl = () => {
                                 <FileText className="w-5 h-5 text-va-senal dark:text-red-300" />
                             </span>
                             <div>
-                                <p className="font-bold text-slate-900 dark:text-white">Soporte documental</p>
+                                <p className="font-bold text-va-tinta dark:text-white">Soporte documental</p>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">Acta de la Asamblea del 04/02/2022</p>
                                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-[52ch]">
                                     Puede consultar la constancia formal de la decisión en el acta de la asamblea realizada el 4 de febrero de 2022.

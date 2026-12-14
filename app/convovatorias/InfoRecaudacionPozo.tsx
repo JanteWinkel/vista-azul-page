@@ -36,7 +36,7 @@ const InfoRecaudacionPozo = () => {
 
     return (
         <section className="max-w-5xl px-4 sm:px-6 lg:px-8 mx-auto pt-6 pb-6 font-legible">
-            <div className="relative overflow-hidden rounded-[28px] bg-va-abismo text-white shadow-[0_24px_60px_-30px_rgba(15,52,80,0.7)]">
+            <div className="relative overflow-hidden rounded-[28px] bg-va-tinta text-white shadow-[0_24px_60px_-30px_rgba(15,41,66,0.7)]">
 
                 <Girasol className="absolute w-60 h-60 -right-24 -top-24 md:w-[26rem] md:h-[26rem] md:-right-28 md:-top-36" />
 
@@ -73,7 +73,7 @@ const InfoRecaudacionPozo = () => {
                 </div>
 
                 {/* Hoja interna: cómo pagar */}
-                <div className="relative mx-2 mb-2 md:mx-3 md:mb-3 rounded-[22px] bg-white dark:bg-va-marea text-slate-800 dark:text-slate-100 p-5 md:p-8">
+                <div className="relative mx-2 mb-2 md:mx-3 md:mb-3 rounded-[22px] bg-white dark:bg-va-marea text-va-tinta dark:text-slate-100 p-5 md:p-8">
 
                     <div className="grid gap-4 md:grid-cols-2">
                         {/* Binance */}

@@ -39,7 +39,7 @@ const InformeGestion2526 = () => {
                                 <doc.icono className="w-5 h-5 text-va-azul dark:text-sky-300" />
                             </span>
                             <div>
-                                <h3 className="font-display font-bold text-xl leading-snug text-slate-900 dark:text-white">{doc.titulo}</h3>
+                                <h3 className="font-display font-semibold text-xl leading-snug text-va-tinta dark:text-white">{doc.titulo}</h3>
                                 <p className="mt-1 text-slate-600 dark:text-slate-400">{doc.descripcion}</p>
                                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 tabular-nums">Fecha: {doc.fecha}</p>
                             </div>

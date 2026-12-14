@@ -6,12 +6,12 @@ const SeccionClima = () => {
     return (
         <section className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:gap-10 md:items-center rounded-[28px] bg-va-bruma dark:bg-va-marea p-6 md:p-10">
             <div>
-                <p className="font-display font-bold text-2xl md:text-3xl leading-tight text-slate-900 dark:text-white max-w-[24ch]">
+                <p className="font-display font-semibold text-2xl md:text-3xl leading-tight text-va-tinta dark:text-white max-w-[24ch]">
                     Disfruta las áreas sociales respetando las normas y cumpliendo con los horarios establecidos.
                 </p>
-                <p className="mt-2 font-display font-bold text-xl text-va-azul dark:text-sky-300">¡Gracias por su colaboración!</p>
+                <p className="mt-2 font-display font-semibold text-xl text-va-azul dark:text-sky-300">¡Gracias por su colaboración!</p>
 
-                <p className="mt-5 text-slate-700 dark:text-slate-300 leading-relaxed max-w-[60ch]">
+                <p className="mt-5 text-va-tinta/80 dark:text-slate-300 leading-relaxed max-w-[60ch]">
                     ¿Planeas un día en la piscina o una tarde en la cancha? Antes de salir, echa un vistazo al estado del clima y prepárate mejor. Evita sorpresas y asegúrate de llevar lo necesario para un día perfecto en nuestras áreas sociales. ¡Consulta el pronóstico ahora!
                 </p>
 

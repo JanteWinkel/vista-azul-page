@@ -7,7 +7,7 @@ import { menuItems } from "@/lib/nav";
 
 const Footer = () => {
     return (
-        <footer className="relative overflow-hidden mt-16 bg-va-abismo text-white font-legible">
+        <footer className="relative overflow-hidden mt-20 bg-va-tinta text-white font-legible">
             <div className="h-1.5 bg-gradient-to-r from-va-girasol to-va-sol" aria-hidden="true"></div>
             <Girasol animado={false} className="absolute w-64 h-64 -right-24 -bottom-28 md:w-80 md:h-80 md:-right-24 md:-bottom-36 opacity-90" />
 
@@ -17,7 +17,7 @@ const Footer = () => {
                 </Link>
                 <nav className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end md:pr-40">
                     {menuItems.map((item) => (
-                        <Link key={item.href} href={item.href} className="font-bold text-sky-100 hover:text-va-girasol transition-colors">
+                        <Link key={item.href} href={item.href} className="font-display font-medium text-lg text-white/85 hover:text-va-girasol transition-colors">
                             {item.label}
                         </Link>
                     ))}
