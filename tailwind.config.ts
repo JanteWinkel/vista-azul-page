@@ -15,14 +15,18 @@ const config: Config = {
         legible: ['var(--font-legible)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Paleta derivada del logo de Vista Azul
+        // Paleta editorial: base arena/tinta con los acentos del logo de Vista Azul
         va: {
           azul: '#1B5A80',
           abismo: '#0F3450',
           noche: '#0A1C28',
           marea: '#102A3B',
-          linea: '#D5E1EA',
-          bruma: '#F3F7FA',
+          linea: '#E6E0D4',
+          bruma: '#F2EEE6',
+          arena: '#FAF9F6',
+          'arena-2': '#F2EEE6',
+          tinta: '#0F2942',
+          piedra: '#64748B',
           girasol: '#F8C21A',
           sol: '#EE6A12',
           senal: '#B42318',

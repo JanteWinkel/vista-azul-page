@@ -44,3 +44,6 @@ next-env.d.ts
 
 # espacio de trabajo de superpowers (planes en ejecución)
 /.superpowers/
+
+# capturas y registros de Playwright MCP
+/.playwright-mcp/
