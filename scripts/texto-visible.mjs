@@ -32,7 +32,13 @@ const PERMITIDO = {
 };
 
 // Enlaces o textos alternativos nuevos aprobados (solo pueden aparecer), por ruta y en todas las rutas.
-const PERMITIDO_ATRIBUTOS = {};
+const PERMITIDO_ATRIBUTOS = {
+    '/finanzas': ['href=https://cuotaclara.app'], // estado de cuenta, ahora en Cuota Clara
+};
+// Enlaces aprobados para quitar, por ruta.
+const PERMITIDO_QUITAR_ATRIBUTOS = {
+    '/finanzas': ['href=https://www.condominiosifac.com'], // reemplazado por cuotaclara.app
+};
 // La barra lleva el logo original y su versión clara; solo una se ve a la vez.
 const PERMITIDO_ATRIBUTOS_TODAS = ['alt=Terrazas de Vista Azul'];
 
@@ -136,6 +142,13 @@ for (const ruta of RUTAS) {
             const n = permitidos.get(a) ?? 0;
             if (n === 0) return true;
             permitidos.set(a, n - 1);
+            return false;
+        });
+        const permitidosQuitar = contar(PERMITIDO_QUITAR_ATRIBUTOS[ruta] ?? []);
+        enlaces.quitadas = enlaces.quitadas.filter((a) => {
+            const n = permitidosQuitar.get(a) ?? 0;
+            if (n === 0) return true;
+            permitidosQuitar.set(a, n - 1);
             return false;
         });
         if (enlacesNuevos.length || enlaces.quitadas.length) {

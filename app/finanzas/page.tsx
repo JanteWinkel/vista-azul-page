@@ -28,7 +28,7 @@ import {
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const FinanceOverview = () => {
-    const systemLink = "https://www.condominiosifac.com";
+    const systemLink = "https://cuotaclara.app";
     const bcvLink = "https://www.bcv.org.ve";
     const [copiada, setCopiada] = useState<number | null>(null);
 
