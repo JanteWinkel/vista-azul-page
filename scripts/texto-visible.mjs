@@ -5,8 +5,12 @@
 //   node scripts/texto-visible.mjs guardar antes     -> .texto-visible/antes.json
 //   node scripts/texto-visible.mjs comparar antes    -> compara el sitio actual con esa foto
 //
-// Compara conjuntos de palabras con su cantidad, no su orden: mover un bloque no cuenta como
-// cambio, pero cambiar "$44.30" por "$44.00" sí.
+// Compara tres cosas por ruta:
+// 1. Las palabras visibles, con su cantidad: cambiar "$44.30" por "$44.00" falla.
+// 2. Los valores de href y alt: un número de WhatsApp o un PDF cambiado solo en el enlace falla.
+// 3. El orden de los datos con números (montos, teléfonos, cuentas, fechas): si cambia, avisa
+//    para revisarlo a mano, sin fallar, porque mover un bloque aprobado también cambia el orden.
+//    Un aviso puede ser dos teléfonos intercambiados entre contactos: revísalo siempre.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
@@ -27,6 +31,9 @@ const PERMITIDO = {
     ],
 };
 
+// Enlaces nuevos aprobados (solo pueden aparecer). Vacío: las fotos nuevas ya los incluyen.
+const PERMITIDO_ATRIBUTOS = {};
+
 const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©' };
 
 const decodificar = (texto) =>
@@ -38,9 +45,18 @@ const decodificar = (texto) =>
         return ENTIDADES[e.toLowerCase()] ?? original;
     });
 
+const sinCabecera = (html) => html.replace(/<head\b[\s\S]*?<\/head>/i, ' ');
+
+// Valores de href y alt (sin anclas internas de Next ni textos alternativos vacíos).
+export const atributos = (html) =>
+    [...sinCabecera(html).matchAll(/\s(href|alt)="([^"]*)"/g)]
+        .map(([, nombre, valor]) => `${nombre}=${decodificar(valor)}`)
+        .filter((a) => a !== 'alt=' && !a.startsWith('href=/_next/'));
+
+const tieneNumero = (p) => /\d/.test(p);
+
 export const palabras = (html) => {
-    const cuerpo = html
-        .replace(/<head\b[\s\S]*?<\/head>/i, ' ')
+    const cuerpo = sinCabecera(html)
         .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
         .replace(/<!--[\s\S]*?-->/g, ' ')
         .replace(/<[^>]+>/g, ' ');
@@ -58,7 +74,8 @@ const leerSitio = async () => {
     for (const ruta of RUTAS) {
         const respuesta = await fetch(BASE + ruta);
         if (!respuesta.ok) throw new Error(`${ruta} respondió ${respuesta.status}`);
-        resultado[ruta] = palabras(await respuesta.text());
+        const html = await respuesta.text();
+        resultado[ruta] = { palabras: palabras(html), atributos: atributos(html) };
     }
     return resultado;
 };
@@ -90,8 +107,12 @@ if (accion === 'guardar') {
 
 const foto = JSON.parse(await readFile(`${DIR}/${nombre}.json`, 'utf8'));
 let hayProblemas = false;
+let hayAvisos = false;
 for (const ruta of RUTAS) {
-    const { agregadas, quitadas } = diferencias(foto[ruta], sitio[ruta]);
+    // Las fotos antiguas guardaban solo la lista de palabras.
+    const antes = Array.isArray(foto[ruta]) ? { palabras: foto[ruta] } : foto[ruta];
+    const ahora = sitio[ruta];
+    const { agregadas, quitadas } = diferencias(antes.palabras, ahora.palabras);
     const permitidas = contar((PERMITIDO[ruta] ?? []).flatMap((frase) => frase.split(/\s+/)));
     const noPermitidas = agregadas.filter((p) => {
         const n = permitidas.get(p) ?? 0;
@@ -105,6 +126,29 @@ for (const ruta of RUTAS) {
         if (quitadas.length) console.log(`  quitadas:  ${quitadas.join(' | ')}`);
         if (noPermitidas.length) console.log(`  agregadas: ${noPermitidas.join(' | ')}`);
     }
+
+    if (antes.atributos) {
+        const enlaces = diferencias(antes.atributos, ahora.atributos);
+        const enlacesNuevos = enlaces.agregadas.filter((a) => !(PERMITIDO_ATRIBUTOS[ruta] ?? []).includes(a));
+        if (enlacesNuevos.length || enlaces.quitadas.length) {
+            hayProblemas = true;
+            console.log(`\n${ruta} (enlaces y textos alternativos)`);
+            if (enlaces.quitadas.length) console.log(`  quitados:  ${enlaces.quitadas.join(' | ')}`);
+            if (enlacesNuevos.length) console.log(`  agregados: ${enlacesNuevos.join(' | ')}`);
+        }
+    }
+
+    const datosAntes = antes.palabras.filter(tieneNumero);
+    const datosAhora = ahora.palabras.filter(tieneNumero);
+    const i = datosAntes.findIndex((p, n) => p !== datosAhora[n]);
+    if (i !== -1 || datosAntes.length !== datosAhora.length) {
+        hayAvisos = true;
+        const desde = Math.max(0, (i === -1 ? datosAntes.length : i) - 2);
+        console.log(`\n${ruta}: AVISO, cambió el orden de los datos con números. Revisar a mano que cada dato siga junto a su dueño.`);
+        console.log(`  antes: ${datosAntes.slice(desde, desde + 6).join(' | ')}`);
+        console.log(`  ahora: ${datosAhora.slice(desde, desde + 6).join(' | ')}`);
+    }
 }
+if (hayAvisos) console.log('\nHay avisos de orden: revisarlos antes de dar el cambio por bueno.');
 console.log(hayProblemas ? '\nHay diferencias de texto.' : 'Sin diferencias de texto no permitidas.');
 process.exit(hayProblemas ? 1 : 0);
