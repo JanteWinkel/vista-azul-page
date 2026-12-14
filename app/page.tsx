@@ -9,19 +9,27 @@ import InfoUbicacion from "@/components/direccion";
 import InfoBloqueoControl from "./convovatorias/asamblea";
 import InfoRecaudacionPozo from "./convovatorias/InfoRecaudacionPozo";
 import InformeGestion2526 from "./informes/components/informe_gestion_2025-2026";
+import HeroInicio from "@/components/inicio/hero-inicio";
+import AccesosPortal from "@/components/inicio/accesos-portal";
+import Reveal from "@/components/reveal";
 
 export default function Home() {
   return (
-    <main className="pb-8">
-      <div>
-        <InfoRecaudacionPozo />
-        <InformeGestion2526 />
-        <InfoBloqueoControl />
+    <main>
+      <HeroInicio />
+
+      {/* Avisos vigentes: destino del botón del hero */}
+      <div id="avisos" className="scroll-mt-20 pt-10">
+        <Reveal><InfoRecaudacionPozo /></Reveal>
+        <Reveal><InformeGestion2526 /></Reveal>
+        <Reveal><InfoBloqueoControl /></Reveal>
         {/*<PagosSinIdentificar /> */}
-        <InfoUbicacion />
         {/*<DiaTrabajador />*/}
-        <Eventos />
       </div>
+
+      <Reveal><Eventos /></Reveal>
+      <Reveal><InfoUbicacion /></Reveal>
+      <Reveal><AccesosPortal /></Reveal>
       <Footer />
     </main>
   );

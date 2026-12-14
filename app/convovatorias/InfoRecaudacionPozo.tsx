@@ -43,9 +43,9 @@ const InfoRecaudacionPozo = () => {
                 {/* Encabezado */}
                 <div className="relative px-6 pt-8 pb-8 md:px-10 md:pt-12">
                     <p className="text-sky-200 text-sm md:text-base">Instructivo de recaudación</p>
-                    <h1 className="mt-10 md:mt-3 font-display font-extrabold tracking-tight leading-[0.95] text-[2.6rem] sm:text-5xl md:text-7xl max-w-[11ch] [font-stretch:88%]">
+                    <h2 className="mt-10 md:mt-3 font-display font-semibold tracking-tight leading-[0.95] text-[2.6rem] sm:text-5xl md:text-7xl max-w-[11ch]">
                         Perforación del tercer pozo
-                    </h1>
+                    </h2>
                     <p className="mt-4 text-lg md:text-xl text-sky-100">
                         Proyecto Agua Segura para Todos
                     </p>
@@ -162,10 +162,10 @@ const InfoRecaudacionPozo = () => {
 
                     {/* Responsables */}
                     <div className="mt-8">
-                        <h2 className="flex items-center gap-2 font-display font-bold text-xl">
+                        <h3 className="flex items-center gap-2 font-display font-semibold text-xl">
                             <Users className="w-5 h-5 text-va-azul dark:text-sky-300" />
                             Responsables de recaudación
-                        </h2>
+                        </h3>
                         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
                             {contactos.map((person) => (
                                 <li key={person.wa_phone}>
