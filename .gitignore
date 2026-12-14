@@ -38,3 +38,9 @@ next-env.d.ts
 # claude code (enlaces locales a .agents/skills y ajustes personales)
 /.claude/skills/
 /.claude/settings.local.json
+
+# fotos de texto visible (scripts/texto-visible.mjs)
+/.texto-visible/
+
+# espacio de trabajo de superpowers (planes en ejecución)
+/.superpowers/
