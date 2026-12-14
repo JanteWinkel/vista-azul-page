@@ -63,10 +63,10 @@ export const SectionHeader = ({
 
 /** Clases de botón reutilizables. */
 export const btnPrimary =
-    "inline-flex items-center justify-center gap-2 rounded-full bg-va-azul hover:bg-va-tinta hover:-translate-y-px dark:bg-sky-300 dark:hover:bg-sky-200 dark:text-va-noche text-white font-bold px-5 py-3 transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-va-azul";
+    "inline-flex items-center justify-center gap-2 rounded-full bg-va-azul hover:bg-va-tinta motion-safe:hover:-translate-y-px dark:bg-sky-300 dark:hover:bg-sky-200 dark:text-va-noche text-white font-bold px-5 py-3 transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-va-azul";
 
 export const btnOutline =
-    "inline-flex items-center justify-center gap-2 rounded-full border-2 border-va-azul dark:border-sky-300 text-va-azul dark:text-sky-300 font-bold px-5 py-2.5 hover:bg-va-azul hover:text-white hover:-translate-y-px dark:hover:bg-sky-300 dark:hover:text-va-noche transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-va-azul";
+    "inline-flex items-center justify-center gap-2 rounded-full border-2 border-va-azul dark:border-sky-300 text-va-azul dark:text-sky-300 font-bold px-5 py-2.5 hover:bg-va-azul hover:text-white motion-safe:hover:-translate-y-px dark:hover:bg-sky-300 dark:hover:text-va-noche transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-va-azul";
 
 /** Contenedor estándar de cada sección de página. */
 export const sectionWrap = "max-w-5xl px-4 sm:px-6 lg:px-8 mx-auto py-10";

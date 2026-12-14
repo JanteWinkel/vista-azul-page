@@ -24,15 +24,17 @@ const PERMITIDO = {
         'Terrazas de Vista Azul',
         'El portal de los propietarios: avisos, finanzas, normas y contactos del conjunto, en un solo lugar.',
         'Avisos vigentes',
-        'Portal de propietarios', // botón del hero
+        'Finanzas', // botón del hero
         'Portal de propietarios', // título de los accesos al portal
         'Contactos Horarios Calendario Normativas Finanzas Informes', // nombres en los accesos al portal
         'Cómo llegar',
     ],
 };
 
-// Enlaces nuevos aprobados (solo pueden aparecer). Vacío: las fotos nuevas ya los incluyen.
+// Enlaces o textos alternativos nuevos aprobados (solo pueden aparecer), por ruta y en todas las rutas.
 const PERMITIDO_ATRIBUTOS = {};
+// La barra lleva el logo original y su versión clara; solo una se ve a la vez.
+const PERMITIDO_ATRIBUTOS_TODAS = ['alt=Terrazas de Vista Azul'];
 
 const ENTIDADES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '©' };
 
@@ -129,7 +131,13 @@ for (const ruta of RUTAS) {
 
     if (antes.atributos) {
         const enlaces = diferencias(antes.atributos, ahora.atributos);
-        const enlacesNuevos = enlaces.agregadas.filter((a) => !(PERMITIDO_ATRIBUTOS[ruta] ?? []).includes(a));
+        const permitidos = contar([...(PERMITIDO_ATRIBUTOS[ruta] ?? []), ...PERMITIDO_ATRIBUTOS_TODAS]);
+        const enlacesNuevos = enlaces.agregadas.filter((a) => {
+            const n = permitidos.get(a) ?? 0;
+            if (n === 0) return true;
+            permitidos.set(a, n - 1);
+            return false;
+        });
         if (enlacesNuevos.length || enlaces.quitadas.length) {
             hayProblemas = true;
             console.log(`\n${ruta} (enlaces y textos alternativos)`);

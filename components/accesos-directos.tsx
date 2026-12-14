@@ -61,7 +61,7 @@ const Eventos = () => {
                         <img
                             src={image.src}
                             alt={image.alt}
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-va-tinta/80 via-transparent to-transparent"></div>
                         <figcaption className="absolute bottom-0 left-0 p-4 md:p-5 font-display font-semibold text-white text-xl md:text-2xl leading-tight">

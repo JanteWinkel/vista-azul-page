@@ -30,16 +30,16 @@ export default function HeroInicio() {
                 <div className="mt-8 flex flex-wrap gap-3">
                     <a
                         href="#avisos"
-                        className="inline-flex items-center gap-2 rounded-full bg-va-girasol text-va-tinta font-bold px-5 py-3 hover:bg-white hover:-translate-y-px transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="inline-flex items-center gap-2 rounded-full bg-va-girasol text-va-tinta font-bold px-5 py-3 hover:bg-white motion-safe:hover:-translate-y-px transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                         Avisos vigentes
                         <ArrowDown className="w-4 h-4" />
                     </a>
                     <Link
                         href="/finanzas"
-                        className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 text-white font-bold px-5 py-2.5 hover:bg-white hover:text-va-tinta hover:-translate-y-px transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 text-white font-bold px-5 py-2.5 hover:bg-white hover:text-va-tinta motion-safe:hover:-translate-y-px transition-[color,background-color,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
-                        Portal de propietarios
+                        Finanzas
                         <ArrowRight className="w-4 h-4" />
                     </Link>
                 </div>

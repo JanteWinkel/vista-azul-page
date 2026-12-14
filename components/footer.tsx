@@ -12,10 +12,10 @@ const Footer = () => {
             <Girasol animado={false} className="absolute w-64 h-64 -right-24 -bottom-28 md:w-80 md:h-80 md:-right-24 md:-bottom-36 opacity-90" />
 
             <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
-                <Link href="/" className="justify-self-start rounded-2xl bg-white px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-girasol">
-                    <Image src={'/logo vista azul original.png'} alt='Terrazas de Vista Azul' width={120} height={120} className="w-28 h-auto" />
+                <Link href="/" className="justify-self-start rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-va-girasol">
+                    <Image src={'/logo vista azul claro.png'} alt='Terrazas de Vista Azul' width={120} height={120} className="w-32 h-auto" />
                 </Link>
-                <nav className="flex flex-wrap gap-x-6 gap-y-2 md:justify-end md:pr-40">
+                <nav className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end md:pr-40 xl:pr-20">
                     {menuItems.map((item) => (
                         <Link key={item.href} href={item.href} className="font-display font-medium text-lg text-white/85 hover:text-va-girasol transition-colors">
                             {item.label}

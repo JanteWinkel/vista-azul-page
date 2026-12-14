@@ -21,7 +21,7 @@ export default function AccesosPortal() {
                             <span className="font-display font-medium tracking-tight text-3xl md:text-5xl text-va-tinta dark:text-white group-hover:text-va-azul dark:group-hover:text-sky-300 transition-colors">
                                 {item.label}
                             </span>
-                            <ArrowUpRight className="w-6 h-6 md:w-8 md:h-8 flex-shrink-0 text-va-piedra dark:text-slate-400 group-hover:text-va-azul dark:group-hover:text-sky-300 group-hover:translate-x-1 group-hover:-translate-y-1 transition-[color,transform] duration-200" />
+                            <ArrowUpRight className="w-6 h-6 md:w-8 md:h-8 flex-shrink-0 text-va-piedra dark:text-slate-400 group-hover:text-va-azul dark:group-hover:text-sky-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 transition-[color,transform] duration-200" />
                         </Link>
                     </li>
                 ))}

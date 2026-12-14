@@ -36,7 +36,7 @@ export default function Reveal({ children, className = '' }: { children: ReactNo
         <div
             ref={ref}
             data-reveal={oculto ? 'oculto' : 'visible'}
-            className={`transition-[opacity,transform] duration-500 ease-out print:opacity-100 print:translate-y-0 ${oculto ? 'opacity-0 translate-y-3' : 'opacity-100 translate-y-0'} ${className}`}
+            className={`transition-[opacity,transform] duration-500 ease-out print:opacity-100 print:transform-none ${oculto ? 'opacity-0 translate-y-3' : 'opacity-100'} ${className}`}
         >
             {children}
         </div>
