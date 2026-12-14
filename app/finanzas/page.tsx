@@ -11,7 +11,8 @@ import {
 import Deudas from "@/app/finanzas/components/deudas";
 import Contact from "./components/contatc";
 import BannerFinanzas from "./components/banner_finanzas";
-import AnuncioReutilizable from "@/components/anuncio-reutilizable-1";
+// Aviso de cambio de clave en SIFAC: oculto desde que el estado de cuenta está en Cuota Clara.
+// import AnuncioReutilizable from "@/components/anuncio-reutilizable-1";
 import { PageIntro, SectionHeader, btnPrimary } from "@/components/va-ui";
 import {
     Landmark,
@@ -60,7 +61,7 @@ const FinanceOverview = () => {
                     Consulta aquí tu estado de cuenta, los contactos para reportar los pagos, las cuentas bancarias del condominio y la deuda general.
                 </PageIntro>
 
-                <AnuncioReutilizable />
+                {/* <AnuncioReutilizable /> */}
 
                 {/* Botón al sistema administrativo */}
                 <div className="mt-8">
