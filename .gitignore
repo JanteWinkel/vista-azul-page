@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code (enlaces locales a .agents/skills y ajustes personales)
+/.claude/skills/
+/.claude/settings.local.json
