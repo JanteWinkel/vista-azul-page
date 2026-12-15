@@ -7,7 +7,8 @@ const milesValidos = (entero: string, separador: string) =>
 /**
  * Lee un monto escrito en el teléfono, con coma o punto decimal y con o sin separador de miles.
  * Si hay coma y punto, el último que aparece es el decimal. Si solo hay comas, una es decimal y varias
- * son un error. Si solo hay puntos, uno es decimal y varios son de miles. Devuelve null si no se entiende.
+ * son un error. Si solo hay puntos, uno es decimal y varios son de miles. Un solo separador seguido de
+ * exactamente 3 cifras es ambiguo y se rechaza. Devuelve null si no se entiende.
  */
 export function leerMonto(texto: string): number | null {
     const limpio = texto.replace(/\s+/g, '').replace(/^\$/, '')
@@ -15,6 +16,9 @@ export function leerMonto(texto: string): number | null {
 
     const comas = contar(limpio, ',')
     const puntos = contar(limpio, '.')
+    // "50.000" o "58,000": un solo separador seguido de 3 cifras puede ser de miles o decimal. Se
+    // rechaza para no guardar nunca un monto dividido o multiplicado por mil.
+    if (comas + puntos === 1 && /^\d+[.,]\d{3}$/.test(limpio)) return null
     let normalizado: string
 
     if (comas > 0 && puntos > 0) {

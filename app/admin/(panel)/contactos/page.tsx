@@ -1,6 +1,8 @@
-import { leerContenido } from '@/lib/contenido/leer'
+import ErrorLectura from '@/components/admin/error-lectura'
+import { leerParaPanel } from '@/lib/admin/leer-panel'
 import EditorContactos from './editor'
 
 export default async function PaginaEditorContactos() {
-    return <EditorContactos inicial={await leerContenido('contactos')} />
+    const lectura = await leerParaPanel('contactos')
+    return lectura.ok ? <EditorContactos inicial={lectura.datos} /> : <ErrorLectura titulo="Contactos" />
 }

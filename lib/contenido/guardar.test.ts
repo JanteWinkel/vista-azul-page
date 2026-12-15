@@ -56,6 +56,14 @@ describe('guardarContenido', () => {
         expect(await guardarContenido('eventos', eventos)).toEqual({ ok: false, error: 'Revisa «feriados 1 › fecha»: Fecha inválida.' })
     })
 
+    it('en los avisos nombra el aviso por su posición, contada desde 1', async () => {
+        const avisos = [
+            { id: 'a', creado: '2026-12-14T12:00:00.000Z', titulo: 'Corte de agua', fecha: '14/12/2026', tipo: 'informativo', texto: 'x', visible: true },
+            { id: 'b', creado: '2026-12-14T12:00:00.000Z', titulo: ' ', fecha: '14/12/2026', tipo: 'informativo', texto: 'x', visible: true },
+        ]
+        expect(await guardarContenido('avisos', avisos)).toEqual({ ok: false, error: 'Revisa «aviso 2 › titulo»: no puede quedar vacío.' })
+    })
+
     it('sin token responde que el almacenamiento no está configurado', async () => {
         vi.stubEnv('BLOB_READ_WRITE_TOKEN', '')
         expect(await guardarContenido('deuda', POR_DEFECTO.deuda)).toEqual({ ok: false, error: 'El almacenamiento no está configurado.' })

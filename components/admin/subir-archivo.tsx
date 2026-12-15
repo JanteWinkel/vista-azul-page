@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { upload } from '@vercel/blob/client'
 import { Upload } from 'lucide-react'
 import { btnOutline } from '@/components/va-ui'
@@ -22,6 +22,12 @@ export default function SubirArchivo({ carpeta, etiqueta, onSubido }: {
     const entrada = useRef<HTMLInputElement>(null)
     const [subiendo, setSubiendo] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    // La subida tarda: al terminar hay que avisar con el onSubido del render más reciente, no con el del
+    // momento en que se eligió el archivo, o se perderían los cambios hechos mientras tanto.
+    const alSubir = useRef(onSubido)
+    useEffect(() => {
+        alSubir.current = onSubido
+    })
 
     const alElegir = async (archivo: File | undefined) => {
         if (!archivo) return
@@ -36,7 +42,7 @@ export default function SubirArchivo({ carpeta, etiqueta, onSubido }: {
                 access: 'public',
                 handleUploadUrl: '/api/admin/subir',
             })
-            onSubido({ url: resultado.url, nombre: archivo.name, tipo: archivo.type === 'application/pdf' ? 'pdf' : 'foto' })
+            alSubir.current({ url: resultado.url, nombre: archivo.name, tipo: archivo.type === 'application/pdf' ? 'pdf' : 'foto' })
         } catch (e) {
             setError(e instanceof Error && e.message ? e.message : 'No se pudo subir el archivo. Intenta de nuevo.')
         } finally {

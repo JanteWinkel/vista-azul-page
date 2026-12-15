@@ -8,7 +8,7 @@ import { guardarSeccion } from '../acciones'
 
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 const comoTexto = (n: number) => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const AYUDA_MONTO = 'Escribe el monto con números, por ejemplo 42406,61'
+const AYUDA_MONTO = 'Escribe el monto con sus céntimos, por ejemplo 42.406,61 o 50.000,00'
 
 export default function EditorDeuda({ inicial }: { inicial: Deuda }) {
     const [fecha, setFecha] = useState(inicial.fecha)

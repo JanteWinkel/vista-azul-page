@@ -11,8 +11,11 @@ const esSeccion = (valor: string): valor is Seccion => (SECCIONES as readonly st
 /** Ruta del campo para una persona: las posiciones de las listas se cuentan desde 1. */
 const campoLegible = (ruta: (string | number)[]) =>
     ruta.reduce<string[]>((partes, paso) => {
-        if (typeof paso === 'number' && partes.length) partes[partes.length - 1] += ` ${paso + 1}`
-        else partes.push(String(paso))
+        if (typeof paso === 'number') {
+            // La única lista de primer nivel es la de avisos.
+            if (partes.length) partes[partes.length - 1] += ` ${paso + 1}`
+            else partes.push(`aviso ${paso + 1}`)
+        } else partes.push(paso)
         return partes
     }, []).join(' › ')
 

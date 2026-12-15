@@ -16,6 +16,23 @@ describe('leerMonto', () => {
         expect(leerMonto(texto)).toBe(esperado)
     })
 
+    it.each(['50.000', '42.406', '58,000', '1.000', '$ 16.445'])(
+        'rechaza %s: un solo separador con 3 cifras puede ser miles o decimales, y nunca se debe guardar dividido entre mil',
+        (texto) => {
+            expect(leerMonto(texto)).toBeNull()
+        },
+    )
+
+    it.each([
+        ['50.000,00', 50000],
+        ['42.406,5', 42406.5],
+        ['1.5', 1.5],
+        ['0,25', 0.25],
+        ['42406', 42406],
+    ])('sigue leyendo %s como %d', (texto, esperado) => {
+        expect(leerMonto(texto)).toBe(esperado)
+    })
+
     it.each(['', '   ', 'abc', '42,4,06', '-5', '12.5.6,7,8', '1,2.3,4'])('rechaza %s', (texto) => {
         expect(leerMonto(texto)).toBeNull()
     })
