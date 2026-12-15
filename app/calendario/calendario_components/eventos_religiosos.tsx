@@ -9,24 +9,11 @@ import {
 } from "lucide-react";
 import { SectionHeader, btnOutline, sectionWrap } from "@/components/va-ui";
 import HojaCalendario from "./hoja_calendario";
+import type { Eventos } from "@/lib/contenido/esquemas";
+import { fechaLocal } from "@/lib/contenido/calendario";
 
-interface ReligiousHoliday {
-    date: Date;
-    title: string;
-    emoji: string;
-}
 
-// Fechas religiosas
-const religiousHolidays: ReligiousHoliday[] = [
-    { date: new Date(2026, 2, 25), title: "Solemnidad de la anunciación", emoji: "Rosario: Sábado 28 de febrero. Hora: 07:00 p.m." },
-    { date: new Date(2026, 2, 21), title: "Vía Crucis", emoji: "Hora: 06:30 p.m." },
-    { date: new Date(2026, 4, 31), title: "Visitación de la virgen María", emoji: "Rosario: Sábado 30 de mayo. Hora: 07:00 p.m." },
-    { date: new Date(2026, 7, 15), title: "Asunción de María a los cielos", emoji: "Rosario: Sábado 30 de agosto. Hora: 07:00 p.m." },
-    { date: new Date(2026, 8, 8), title: "Natividad de la Virgen del Valle", emoji: "Rosario: Sábado 5 de septiembre. Hora: 07:00 p.m." },
-    { date: new Date(2026, 11, 8), title: "Inmaculada Concepción", emoji: "Rosario: Sábado 5 de diciembre. Hora: 07:00" },
-];
-
-const ReligiousHolidays = () => {
+const ReligiousHolidays = ({ religiosas }: { religiosas: Eventos['religiosas'] }) => {
     const [showReligiousHolidays, setShowReligiousHolidays] = useState(false);
 
     const toggleReligiousHolidays = () => {
@@ -59,18 +46,18 @@ const ReligiousHolidays = () => {
                     />
 
                     <ul className="border-t border-va-linea dark:border-white/10">
-                        {religiousHolidays.map((holiday, idx) => (
+                        {religiosas.map((holiday, idx) => (
                             <li key={idx} className="flex items-start gap-4 py-3 border-b border-va-linea dark:border-white/10">
-                                <HojaCalendario date={holiday.date} tono="girasol" />
+                                <HojaCalendario date={fechaLocal(holiday.fecha)} tono="girasol" />
                                 <div>
                                     <p className="text-sm text-slate-500 dark:text-slate-400">
-                                        {holiday.date.toLocaleDateString("es-ES", {
+                                        {fechaLocal(holiday.fecha).toLocaleDateString("es-ES", {
                                             day: "numeric",
                                             month: "long",
                                         })}
                                     </p>
-                                    <p className="font-bold text-slate-900 dark:text-white">{holiday.title}</p>
-                                    <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{holiday.emoji}</p>
+                                    <p className="font-bold text-slate-900 dark:text-white">{holiday.titulo}</p>
+                                    <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{holiday.nota}</p>
                                 </div>
                             </li>
                         ))}

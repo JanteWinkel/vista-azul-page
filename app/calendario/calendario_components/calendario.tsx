@@ -1,23 +1,14 @@
+"use client";
+
 import { useState } from "react";
 import "react-calendar/dist/Calendar.css";
 import "./calendar.css";
 import dynamic from "next/dynamic";
+import type { Eventos } from "@/lib/contenido/esquemas";
+import { COLOR_FERIADO, COLOR_RELIGIOSA, colorEvento, eventosDelDia } from "@/lib/contenido/calendario";
 import { Calendar as CalendarIcon, Droplets, Users, PartyPopper, Church, Bell, CalendarX } from "lucide-react";
 
 const Calendar = dynamic(() => import("react-calendar"), { ssr: false });
-
-interface Event {
-  title: string;
-  days: string[];
-  time: string;
-  color: string;
-}
-
-interface Holiday {
-  date: Date;
-  title: string;
-  color: string;
-}
 
 // 👈 Tipo manual para el tileContent de react-calendar
 type TileContentArgs = {
@@ -26,164 +17,13 @@ type TileContentArgs = {
   view: "month" | "year" | "decade" | "century";
 };
 
-// Definir eventos recurrentes con colores
-const recurringEvents: Event[] = [
-  {
-    title: "Bombeo de agua a los TH",
-    days: ["Monday", "Wednesday", "Friday"],
-    time: "6:00 PM - 9:00 PM",
-    color: "#2E9BD6", // Azul
-  },
-  {
-    title: "Atención a propietarios en oficina",
-    days: ["Thursday"],
-    time: "04:00 PM - 07:00 PM",
-    color: "#1F9D6B", // Verde
-  },
-];
-
-// Definir feriados con color naranja (religiosos en amarillo)
-const holidayEvents: Holiday[] = [
-  {
-    date: new Date(2026, 1, 16),
-    title: "Lunes de Carnaval",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 1, 17),
-    title: "Martes de Carnaval",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 2, 29),
-    title: "Domingo de Ramos",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 3, 2),
-    title: "Jueves Santo",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 3, 3),
-    title: "Viernes Santo",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 3, 19),
-    title: "Declaración de la Independencia",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 3, 5),
-    title: "Domingo de Pascua",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 4, 1),
-    title: "Día del Trabajo",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 4, 4),
-    title: "Movimiento Independentista de Margarita",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 5, 24),
-    title: "Batalla de Carabobo",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 6, 5),
-    title: "Día de la Independencia",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 6, 24),
-    title: "Natalicio de Simón Bolívar",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 6, 31),
-    title: "Conmemoración de la Batalla de Matasiete",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 8, 8),
-    title: "Día de la Virgen del Valle",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 0, 1),
-    title: "Año Nuevo",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 11, 25),
-    title: "Navidad",
-    color: "#EE6A12",
-  },
-  {
-    date: new Date(2026, 2, 25),
-    title: "Anunciación del Ángel a María",
-    color: "#E0A800",
-  },
-  {
-    date: new Date(2026, 2, 21),
-    title: "Vía Crucis",
-    color: "#E0A800",
-  },
-  {
-    date: new Date(2026, 4, 30),
-    title: "Visitación de María a Isabel",
-    color: "#E0A800",
-  },
-  {
-    date: new Date(2026, 7, 15),
-    title: "Asunción de María a los cielos",
-    color: "#E0A800",
-  },
-  {
-    date: new Date(2026, 8, 8),
-    title: "Natividad de la Virgen del Valle",
-    color: "#E0A800",
-  },
-  {
-    date: new Date(2026, 11, 8),
-    title: "Inmaculada Concepción",
-    color: "#E0A800",
-  },
-];
-
-const Calendario = () => {
+const Calendario = ({ eventos }: { eventos: Eventos }) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
 
   // 👈 Tipo explícito para el parámetro
   const getTileContent = ({ date }: TileContentArgs) => {
-    const colors: string[] = [];
-
-    // Buscar eventos recurrentes
-    recurringEvents.forEach((event) => {
-      const dayName = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date);
-
-      // Check if the day is a holiday
-      const isHoliday = holidayEvents.some(
-        (holiday) => date.toDateString() === holiday.date.toDateString()
-      );
-
-      // If it's not a holiday, include the event
-      if (event.days.includes(dayName) && !(event.title === "Atención a propietarios en oficina" && isHoliday)) {
-        colors.push(event.color);
-      }
-    });
-
-    // Buscar feriados
-    holidayEvents.forEach((event) => {
-      if (date.toDateString() === event.date.toDateString()) {
-        colors.push(event.color);
-      }
-    });
+    const { fijos, feriados } = eventosDelDia(date, eventos);
+    const colors = [...fijos.map((e) => e.color), ...feriados.map((e) => e.color)];
 
     return (
       <div className="flex justify-center gap-0.5 h-2 mt-1">
@@ -194,34 +34,19 @@ const Calendario = () => {
     );
   };
 
-  // 👈 Calcular eventos del día seleccionado
-  const getSelectedDateEvents = () => {
-    if (!selectedDate) return { recurring: [], holidays: [] };
-
-    const selectedDayName = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(selectedDate);
-
-    const recurring = recurringEvents.filter((event) =>
-      event.days.includes(selectedDayName) &&
-      !(event.title === "Atención a propietarios en oficina" && holidayEvents.some(
-        (holiday) => selectedDate.toDateString() === holiday.date.toDateString()
-      ))
-    );
-
-    const holidays = holidayEvents.filter(
-      (event) => event.date.toDateString() === selectedDate.toDateString()
-    );
-
-    return { recurring, holidays };
-  };
-
-  const { recurring: selectedRecurring, holidays: selectedHolidays } = getSelectedDateEvents();
+  const { fijos: selectedRecurring, feriados: selectedHolidays } = selectedDate
+    ? eventosDelDia(selectedDate, eventos)
+    : { fijos: [], feriados: [] };
   const hasEvents = selectedRecurring.length > 0 || selectedHolidays.length > 0;
 
   const leyenda = [
-    { color: "#2E9BD6", icon: Droplets, label: "Bombeo de agua" },
-    { color: "#1F9D6B", icon: Users, label: "Atención a propietarios" },
-    { color: "#EE6A12", icon: PartyPopper, label: "Feriados" },
-    { color: "#E0A800", icon: Church, label: "Eventos religiosos" },
+    ...eventos.fijos.map((evento, indice) => ({
+      color: colorEvento(indice),
+      icon: evento.titulo.includes("Bombeo") ? Droplets : Users,
+      label: evento.titulo,
+    })),
+    { color: COLOR_FERIADO, icon: PartyPopper, label: "Feriados" },
+    { color: COLOR_RELIGIOSA, icon: Church, label: "Eventos religiosos" },
     { color: "#B42318", icon: Bell, label: "Convocatorias" },
   ];
 
@@ -266,13 +91,13 @@ const Calendario = () => {
                   {selectedRecurring.map((event, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
                       <span className="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: event.color }}></span>
-                      <span><strong className="text-slate-900 dark:text-white">{event.title}:</strong> {event.time}</span>
+                      <span><strong className="text-slate-900 dark:text-white">{event.titulo}:</strong> {event.horario}</span>
                     </li>
                   ))}
                   {selectedHolidays.map((event, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
                       <span className="mt-1.5 w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: event.color }}></span>
-                      <strong className="text-slate-900 dark:text-white">{event.title}</strong>
+                      <strong className="text-slate-900 dark:text-white">{event.titulo}</strong>
                     </li>
                   ))}
                 </ul>

@@ -29,6 +29,8 @@ const PERMITIDO = {
         'Contactos Horarios Calendario Normativas Finanzas Informes', // nombres en los accesos al portal
         'Cómo llegar',
     ],
+    // La leyenda del calendario usa el título completo de cada evento fijo editable.
+    '/calendario': ['a los TH', 'en oficina'],
 };
 
 // Enlaces o textos alternativos nuevos aprobados (solo pueden aparecer), por ruta y en todas las rutas.
