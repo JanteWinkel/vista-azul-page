@@ -40,6 +40,22 @@ describe('guardarContenido', () => {
         expect(putMock).not.toHaveBeenCalled()
     })
 
+    it('explica el error en español, con posiciones contadas desde 1', async () => {
+        const contactos = structuredClone(POR_DEFECTO.contactos)
+        contactos.categorias[0].contactos[1].telefonos[0] = '   '
+        expect(await guardarContenido('contactos', contactos)).toEqual({
+            ok: false,
+            error: 'Revisa «categorias 1 › contactos 2 › telefonos 1»: no puede quedar vacío.',
+        })
+        expect(await guardarContenido('deuda', { ...POR_DEFECTO.deuda, primeraEtapa: -5 })).toEqual({
+            ok: false,
+            error: 'Revisa «primeraEtapa»: no puede ser negativo.',
+        })
+        const eventos = structuredClone(POR_DEFECTO.eventos)
+        eventos.feriados[0].fecha = '2026-02-30'
+        expect(await guardarContenido('eventos', eventos)).toEqual({ ok: false, error: 'Revisa «feriados 1 › fecha»: Fecha inválida.' })
+    })
+
     it('sin token responde que el almacenamiento no está configurado', async () => {
         vi.stubEnv('BLOB_READ_WRITE_TOKEN', '')
         expect(await guardarContenido('deuda', POR_DEFECTO.deuda)).toEqual({ ok: false, error: 'El almacenamiento no está configurado.' })
