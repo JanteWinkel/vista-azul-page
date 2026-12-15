@@ -5,15 +5,15 @@ import {
     Calendar,
 } from 'lucide-react';
 import { SectionHeader } from '@/components/va-ui';
-
-// Deuda General
-const deudaPrimeraEtapa = 42406.61;
-const deudaSegundaEtapa = 16445.95;
-const deudaGeneral = deudaPrimeraEtapa + deudaSegundaEtapa;
+import type { Deuda } from '@/lib/contenido/esquemas';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-const Deudas = () => {
+const Deudas = ({ deuda }: { deuda: Deuda }) => {
+    const deudaPrimeraEtapa = deuda.primeraEtapa;
+    const deudaSegundaEtapa = deuda.segundaEtapa;
+    const deudaGeneral = deudaPrimeraEtapa + deudaSegundaEtapa;
+
     // Calcular porcentajes
     const porcentajePrimera = (deudaPrimeraEtapa / deudaGeneral) * 100;
     const porcentajeSegunda = (deudaSegundaEtapa / deudaGeneral) * 100;
@@ -26,7 +26,7 @@ const Deudas = () => {
     return (
         <section className="mt-16">
             <SectionHeader
-                kicker={<><Calendar className="w-4 h-4" />Fecha: 10/07/2026</>}
+                kicker={<><Calendar className="w-4 h-4" />Fecha: {deuda.fecha}</>}
                 title="Deuda general"
                 description={
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-950/50 text-va-senal dark:text-red-300 px-3.5 py-1.5 text-sm font-bold">
