@@ -27,3 +27,24 @@ export function parrafos(texto: string): string[] {
         .map((bloque) => bloque.trim())
         .filter(Boolean)
 }
+
+/** Estado de un aviso para el panel: lo oculto gana sobre lo vencido. */
+export function estadoAviso(aviso: Aviso, hoy: string): 'visible' | 'oculto' | 'vencido' {
+    if (!aviso.visible) return 'oculto'
+    if (aviso.mostrarHasta && aviso.mostrarHasta < hoy) return 'vencido'
+    return 'visible'
+}
+
+/** Aviso en blanco, con la fecha de hoy en Venezuela como DD/MM/AAAA. */
+export function avisoNuevo(ahora: Date): Aviso {
+    const [anio, mes, dia] = hoyEnCaracas(ahora).split('-')
+    return {
+        id: crypto.randomUUID(),
+        creado: ahora.toISOString(),
+        titulo: '',
+        fecha: `${dia}/${mes}/${anio}`,
+        tipo: 'informativo',
+        texto: '',
+        visible: true,
+    }
+}
