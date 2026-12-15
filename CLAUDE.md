@@ -11,8 +11,9 @@ Informational website for the residential condominium **Terrazas de Vista Azul**
 - `npm run dev` — dev server at http://localhost:3000
 - `npm run build` — production build (also the main type-check, since there is no separate `tsc` script)
 - `npm run lint` — ESLint (`next/core-web-vitals` + `next/typescript`)
+- `npm test` — Vitest unit tests (`**/*.test.ts`, config in `vitest.config.mts`) for the content schemas, Blob read/write, admin session, uploads and amount parsing
 
-There is no test suite. Both `package-lock.json` and `pnpm-lock.yaml` are committed; `pnpm-lock.yaml` is the more recently updated one.
+There are no UI tests. Both `package-lock.json` and `pnpm-lock.yaml` are committed; `pnpm-lock.yaml` is the more recently updated one.
 
 ## Architecture
 
@@ -21,15 +22,21 @@ Next.js 14 App Router, TypeScript, Tailwind CSS, shadcn/ui (`new-york` style, co
 - **Layout chain:** `app/layout.tsx` → `ThemeProvider` → `app/provider.tsx`, which renders the fixed `Header` (`app/components/containers/header.tsx`) and offsets page content with `mt-20`. Pages render their own `<Footer />` (from `components/footer.tsx`) at the bottom.
 - **Navigation:** the menu items live in `lib/nav.ts` and feed both the header and the footer. Adding a new top-level section means creating `app/<ruta>/page.tsx` and adding it there.
 - **Section pattern:** each route (`calendario`, `contactos`, `finanzas`, `horarios`, `informes`, `normativas`) has a `page.tsx` that composes a `banner_<seccion>.tsx` plus section-specific components in a colocated `components/` (or `calendario_components/`) folder. Pages are mostly `'use client'`.
-- **Content is hardcoded:** almost all data (bank accounts, debts, schedules, contacts, events, reports) lives as constants inside the components themselves, not in a database. Updating site content usually means editing the relevant `.tsx` file directly (e.g. debt totals at the top of `app/finanzas/components/deudas.tsx`).
-- **Announcements on the home page:** `app/page.tsx` composes temporary notice components (from `app/convovatorias/` — note the misspelled folder name — and reusable ones like `components/anuncio-reutilizable-*.tsx`). Old announcements are toggled by commenting their import/JSX in or out rather than deleting them.
+- **Editable content (`lib/contenido/`):** five sections are edited from the phone in the private panel `/admin` and stored as JSON in Vercel Blob: `deuda` (Finanzas), `avisos` (home), `eventos` (Calendario: weekly fixed events, holidays, religious dates), `horarios` and `contactos`.
+  - `esquemas.ts` holds the zod schema of each section; `por-defecto.ts` holds the values the site showed before the panel existed. They are used whenever there is no `BLOB_READ_WRITE_TOKEN` (local dev), the section was never saved, or Blob fails, so the site never breaks. Changing a section's shape means updating its schema, its defaults and its editor together.
+  - Pages read with `leerContenido(seccion)` (`leer.ts`, `unstable_cache` tagged `contenido-<seccion>`, pages `revalidate = 3600`). `guardarContenido` (`guardar.ts`) validates, writes `contenido/<seccion>.json`, keeps a backup in `respaldos/<seccion>/` and calls `revalidateTag`, so a save shows on the site in about a minute. There is no undo button: restore a backup by hand from the Blob store.
+  - Everything else (bank accounts, reports, regulations, special notices) is still hardcoded in the components; edit the `.tsx` directly.
+- **Admin panel (`app/admin/`):** one shared password, no user accounts. `lib/admin/sesion.ts` signs a 30-day `va_admin` cookie with HMAC; `(panel)/layout.tsx` calls `exigirSesion()` and every server action re-checks `haySesion()`. Uploads (PDF, JPG, PNG, WebP, 10 MB) go straight from the phone to Blob through `app/api/admin/subir/route.ts`, only into `adjuntos/` or `fotos/`. The panel is `noindex`.
+- **Announcements on the home page:** notices published from the panel (`components/avisos/`) come first inside `#avisos`, newest first, and hide themselves after their «Mostrar hasta» date (Caracas time). After them, `app/page.tsx` composes the special hand-built notice components (from `app/convovatorias/` — note the misspelled folder name — and reusable ones like `components/anuncio-reutilizable-*.tsx`). Old announcements are toggled by commenting their import/JSX in or out rather than deleting them.
 - **Static assets:** photos in `public/<topic>/`, PDFs (assembly minutes, letters, regulations) in `public/documents/`, linked directly by path.
 
 ### Auth and database (mostly dormant)
 
 - `middleware.ts` runs `clerkMiddleware()` on all routes, and `app/auth/sign-in` / `sign-up` hold Clerk pages, but the root layout does **not** wrap the app in `<ClerkProvider>`. Any component using Clerk hooks (`useUser`, etc.) will need that added.
 - Supabase: the client is `lib/supabaseClient.js` (throws if env vars are missing). A duplicate root-level `supabaseClient.js` also exists. The only consumer is `app/components/containers/cards/card-isSigned.tsx`, which queries the `propietarios` and `estado_de_cuenta` tables by the Clerk user's email; it is not currently rendered anywhere.
-- Env vars (in `.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_KEY`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL`.
+- The Supabase project no longer exists (its host does not resolve) and the Clerk keys are test keys; the editable content does not use either.
+- Env vars for the panel (`.env.local` locally, project settings on Vercel): `BLOB_READ_WRITE_TOKEN` (added by Vercel when the Blob store is connected), `ADMIN_CLAVE` (the panel password) and `ADMIN_SECRETO` (at least 32 characters; changing it signs everyone out). Without `ADMIN_CLAVE`/`ADMIN_SECRETO` the panel refuses every login.
+- Legacy env vars (in `.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_KEY`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL`.
 
 ## Design system
 
